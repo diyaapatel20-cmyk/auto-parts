@@ -1,0 +1,158 @@
+<header>
+	<nav>
+		<div class="nav-container">
+			<a href="/" class="logo">
+				<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M12 22V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					<path d="M22 7L12 12L2 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+				<span>Bharat Motors</span>
+			</a>
+
+			<button class="mobile-menu-toggle" aria-label="Toggle menu">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+
+			<ul class="nav-links">
+				<li><a href="/">Home</a></li>
+				<li><a href="/products">Products</a></li>
+				<li><a href="/about">About Us</a></li>
+				<li><a href="/contact" class="contact-btn">Contact</a></li>
+			</ul>
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+		position: sticky;
+		top: 0;
+		z-index: 1000;
+	}
+
+	nav {
+		padding: 0 24px;
+	}
+
+	.nav-container {
+		max-width: 1200px;
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: 72px;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-size: 20px;
+		font-weight: 700;
+		color: #1a1a1a;
+		text-decoration: none;
+	}
+
+	.logo svg {
+		color: #2563eb;
+	}
+
+	.nav-links {
+		display: flex;
+		gap: 32px;
+		list-style: none;
+		align-items: center;
+	}
+
+	.nav-links a {
+		text-decoration: none;
+		color: #4b5563;
+		font-weight: 500;
+		transition: color 0.2s;
+		font-size: 15px;
+	}
+
+	.nav-links a:hover {
+		color: #2563eb;
+	}
+
+	.contact-btn {
+		background: #2563eb;
+		color: white !important;
+		padding: 10px 24px;
+		border-radius: 8px;
+		transition: background 0.2s;
+	}
+
+	.contact-btn:hover {
+		background: #1d4ed8 !important;
+	}
+
+	.mobile-menu-toggle {
+		display: none;
+		flex-direction: column;
+		gap: 5px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 8px;
+	}
+
+	.mobile-menu-toggle span {
+		width: 24px;
+		height: 2px;
+		background: #1a1a1a;
+		transition: all 0.3s;
+	}
+
+	@media (max-width: 768px) {
+		.mobile-menu-toggle {
+			display: flex;
+		}
+
+		.nav-links {
+			position: fixed;
+			top: 72px;
+			left: 0;
+			right: 0;
+			background: #fff;
+			flex-direction: column;
+			padding: 24px;
+			gap: 16px;
+			box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+			transform: translateX(-100%);
+			transition: transform 0.3s;
+		}
+
+		.nav-links.active {
+			transform: translateX(0);
+		}
+
+		.contact-btn {
+			width: 100%;
+			text-align: center;
+		}
+	}
+</style>
+
+<script>
+	const toggle = document.querySelector('.mobile-menu-toggle');
+	const navLinks = document.querySelector('.nav-links');
+
+	toggle?.addEventListener('click', () => {
+		navLinks?.classList.toggle('active');
+		toggle.classList.toggle('active');
+	});
+
+	document.querySelectorAll('.nav-links a').forEach(link => {
+		link.addEventListener('click', () => {
+			navLinks?.classList.remove('active');
+			toggle?.classList.remove('active');
+		});
+	});
+</script>

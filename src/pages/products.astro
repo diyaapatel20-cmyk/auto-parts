@@ -1,0 +1,344 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const categories = [
+	{
+		name: 'Truck Parts',
+		icon: 'M16 3h3v5h2l-3 4-3-4h2V3zM4 3h7v7H4V3zm0 11h7v7H4v-7z',
+		products: [
+			'Air Brake Systems',
+			'Transmission Gears',
+			'Axle Components',
+			'Suspension Parts',
+			'Cooling System Parts'
+		]
+	},
+	
+	{
+		name: 'Tractor Parts',
+		icon: 'M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+		products: [
+			'Hydraulic Parts',
+			'PTO Components',
+			'Clutch Systems',
+			'Steering Parts',
+			'Wheel Assemblies'
+		]
+	},
+	{
+		name: 'Trailer Parts',
+		icon: 'M10 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm4 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+		products: [
+			'Coupling Systems',
+			'Suspension Springs',
+			'Brake Chambers',
+			'Landing Gear',
+			
+		]
+	},
+	
+];
+---
+
+<Layout title="Products - Heavy Vehicle Auto Parts" description="Browse our wide range of auto parts for trucks, buses, tractors, and construction vehicles">
+	<Header />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<h1>Our Products</h1>
+				<p>Comprehensive range of genuine parts for all heavy vehicle types</p>
+			</div>
+		</section>
+
+		<section class="products">
+			<div class="container">
+				<div class="products-grid">
+					{categories.map((category) => (
+						<div class="category-card">
+							<div class="category-header">
+								<div class="category-icon">
+									<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+										<path d={category.icon}></path>
+									</svg>
+								</div>
+								<h2>{category.name}</h2>
+							</div>
+							<ul class="product-list">
+								{category.products.map((product) => (
+									<li>
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+											<polyline points="9 11 12 14 22 4"></polyline>
+											<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+										</svg>
+										<span>{product}</span>
+									</li>
+								))}
+							</ul>
+							<a href="/contact" class="category-btn">Request Quote</a>
+						</div>
+					))}
+				</div>
+
+				<div class="info-box">
+					<div class="info-content">
+						<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<circle cx="12" cy="12" r="10"></circle>
+							<line x1="12" y1="16" x2="12" y2="12"></line>
+							<line x1="12" y1="8" x2="12.01" y2="8"></line>
+						</svg>
+						<div>
+							<h3>Can't Find What You're Looking For?</h3>
+							<p>We stock thousands of parts for heavy vehicles. If you don't see the part you need listed here, please contact us. Our team can help you find the right component for your vehicle.</p>
+							<a href="/contact" class="info-btn">Contact Us</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="brands">
+			<div class="container">
+				<h2>We Supply Parts For</h2>
+				<div class="brands-grid">
+					<div class="brand-item">Tata Motors</div>
+					<div class="brand-item">Ashok Leyland</div>
+					<div class="brand-item">Eicher</div>
+					<div class="brand-item">BharatBenz</div>
+					<div class="brand-item">& Many More</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 80px 24px 60px;
+		background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+		color: white;
+		text-align: center;
+	}
+
+	.page-hero h1 {
+		font-size: 48px;
+		font-weight: 700;
+		margin-bottom: 16px;
+	}
+
+	.page-hero p {
+		font-size: 20px;
+		opacity: 0.95;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 24px;
+	}
+
+	.products {
+		padding: 80px 24px;
+	}
+
+	.products-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		gap: 32px;
+		margin-bottom: 64px;
+	}
+
+	.category-card {
+		background: white;
+		border-radius: 16px;
+		padding: 32px;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+		transition: all 0.3s;
+	}
+
+	.category-card:hover {
+		transform: translateY(-8px);
+		box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+	}
+
+	.category-header {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 24px;
+	}
+
+	.category-icon {
+		width: 64px;
+		height: 64px;
+		background: #eff6ff;
+		border-radius: 12px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #2563eb;
+		flex-shrink: 0;
+	}
+
+	.category-card h2 {
+		font-size: 24px;
+		font-weight: 700;
+		color: #1a1a1a;
+	}
+
+	.product-list {
+		list-style: none;
+		margin-bottom: 24px;
+	}
+
+	.product-list li {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 0;
+		border-bottom: 1px solid #f3f4f6;
+		color: #4b5563;
+		font-size: 16px;
+	}
+
+	.product-list li:last-child {
+		border-bottom: none;
+	}
+
+	.product-list svg {
+		color: #10b981;
+		flex-shrink: 0;
+	}
+
+	.category-btn {
+		display: block;
+		width: 100%;
+		padding: 14px;
+		background: #2563eb;
+		color: white;
+		text-align: center;
+		text-decoration: none;
+		border-radius: 8px;
+		font-weight: 600;
+		transition: all 0.2s;
+	}
+
+	.category-btn:hover {
+		background: #1d4ed8;
+		transform: translateY(-2px);
+	}
+
+	.info-box {
+		background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+		border-radius: 16px;
+		padding: 48px;
+		border: 2px solid #fbbf24;
+	}
+
+	.info-content {
+		display: flex;
+		gap: 24px;
+		align-items: flex-start;
+	}
+
+	.info-content svg {
+		color: #f59e0b;
+		flex-shrink: 0;
+	}
+
+	.info-content h3 {
+		font-size: 24px;
+		font-weight: 700;
+		color: #92400e;
+		margin-bottom: 12px;
+	}
+
+	.info-content p {
+		font-size: 16px;
+		color: #78350f;
+		line-height: 1.7;
+		margin-bottom: 20px;
+	}
+
+	.info-btn {
+		display: inline-block;
+		padding: 12px 24px;
+		background: #f59e0b;
+		color: white;
+		text-decoration: none;
+		border-radius: 8px;
+		font-weight: 600;
+		transition: all 0.2s;
+	}
+
+	.info-btn:hover {
+		background: #d97706;
+	}
+
+	.brands {
+		padding: 80px 24px;
+		background: #f9fafb;
+	}
+
+	.brands h2 {
+		font-size: 36px;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: 48px;
+		color: #1a1a1a;
+	}
+
+	.brands-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 24px;
+	}
+
+	.brand-item {
+		background: white;
+		padding: 24px;
+		border-radius: 12px;
+		text-align: center;
+		font-weight: 600;
+		font-size: 18px;
+		color: #4b5563;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+		transition: all 0.2s;
+	}
+
+	.brand-item:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+		color: #2563eb;
+	}
+
+	@media (max-width: 768px) {
+		.page-hero h1 {
+			font-size: 36px;
+		}
+
+		.page-hero p {
+			font-size: 16px;
+		}
+
+		.products-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.info-content {
+			flex-direction: column;
+		}
+
+		.info-box {
+			padding: 32px 24px;
+		}
+
+		.brands-grid {
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		}
+	}
+</style>
